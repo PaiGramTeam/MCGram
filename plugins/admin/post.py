@@ -460,7 +460,7 @@ class Post(Plugin.Conversation):
         post_data = post_info["data"]["postDetail"]
         post_subject = post_info.subject
         post_tags = self.get_tags_by_subject(post_subject)
-        post_soup = BeautifulSoup(post_data.get("postH5Content", ""), features="html.parser")
+        post_soup = BeautifulSoup(post_data.get("postNewH5Content", ""), features="html.parser")
         post_text, too_long = self.parse_post_text(post_soup, post_subject)
         url = post_info.get_url()
         max_len = MessageLimit.CAPTION_LENGTH - 100
